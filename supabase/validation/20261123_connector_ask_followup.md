@@ -1,0 +1,7 @@
+# Private Robots Ask follow-up context — shared Makinari
+
+Only [20261123175000_connector_ask_followup.sql](../migrations/20261123175000_connector_ask_followup.sql) was applied to Makinari (`rnjgeloamtszdjplmqxy`) on November 23, 2026 at 22:27:35 UTC. It matches the API copy byte for byte. SHA-256: `f28f52992183888335494f3631f85fef5a5f538c58b74dc4118dcaf4e95b3c28`.
+
+- Rehearsed the exact SQL in a transaction and rolled it back. Applied it over the verified session pooler using TLS 1.3 and `sslmode=verify-full`, then checked it again from a new connection at 22:27:37 UTC. SQL and exact-source history committed together; history increased from 178 to 179 entries. PostgREST received the schema reload notification.
+- The new `connector_ask_followup` RPC is executable by the service role, not `anon` or `authenticated`. The empty RLS-enabled gate is outside Realtime, has all three triggers enabled, and has no browser read or write access. The authenticated answer-reader grant remains in place. The existing saved answer was preserved.
+- No provider was called, no answer was regenerated, and `20261123174000` was not applied. No API, worker, or web deployment was performed. Deploy the matching API/workers and web routing fix, then verify an authenticated follow-up in the original conversation.

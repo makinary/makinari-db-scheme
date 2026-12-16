@@ -1,6 +1,144 @@
 # Makinari DB Schema
 
-Source of truth for the Supabase database schema. Migrations and generated types live here.
+Value-aware Records field edits and the template-safe Records save RPC were applied to shared Makinari and verified at **02:52:14 UTC on November 24, 2026**. [Verification and application rollout status](supabase/validation/20261124_records_field_edits.md).
+
+Lead bulk jobs (`20261123180000`) were applied to shared Makinari and verified at **23:04:42 UTC on November 23, 2026**. [Verification and pending API/cron rollout](supabase/validation/20261123_assistant_lead_bulk_jobs.md).
+
+The private Robots Ask follow-up context migration (`20261123175000`) was applied to shared Makinari at **22:27:35 UTC on November 23, 2026**. [Verification and pending application rollout](supabase/validation/20261123_connector_ask_followup.md).
+
+Ask's verified-connection RPC was installed on shared Makinari at **13:07 UTC on November 23, 2026**. Only `20261123170000` was applied. The legacy RPC remains available until the API and workers are upgraded. See [verification and retirement gate](supabase/validation/20261123_connector_ask_connection_policy.md).
+
+Connector capability-name filters were removed from shared Makinari's action admission at **11:58:31 UTC on November 23, 2026**. Only migration `20261123163000` was applied; account policies and private permissions were preserved. [Application evidence and pending API rollout](supabase/validation/20261123_connector_catalog_action_admission.md).
+
+Source of truth for the Supabase database schema. Latest: [Single Ask authorization in Connector policy Save — applied to shared Makinari at 08:36:10 UTC on November 23, 2026](supabase/validation/20261123_connector_policy_save_with_ask.md). Existing permissions were preserved. The [earlier internal report retirement](supabase/validation/20261123_retire_instance_scoped_report.md) was not replayed.
+
+## Robots connector catalog, private reports and configuration registries — applied (2026-11-21 UTC)
+
+See the [catalog and private reports](supabase/validation/20261121_connector_catalog_and_private_results.md), [actor location ACL repair](supabase/validation/20261121_connector_catalog_actor_location_acl.md), and [direct analytics authorization](supabase/validation/20261121_connector_analytics_authority.md) records. The [external dataset and provider registries](supabase/validation/20261121_connector_registries.md) were applied together at 02:54 UTC. Both existing connections use a platform credential; no import, connector policy change or platform-wide analytics entitlement was needed or issued.
+
+## Zavu inbound claim binding — applied (2026-11-21 UTC)
+
+Applied only `20261121001000` to Makinari after verifying the Azure worker rollout, Temporal pollers and compatible production API. The original 4,557 receipts were preserved; the new claim RPC and legacy-writer guard were independently verified. See the [application and verification record](supabase/validation/20261121_zavu_inbound_claim_binding.md).
+
+## Channel agent assignments — applied (2026-11-20 UTC)
+
+Makinari now stores per-connection agent preferences and their revision history. Only version `20261120231000` was applied in this operation; it does not change live message routing. See the [application and verification record](supabase/validation/20261120_channel_agent_assignments.md).
+
+## Message lock order — applied; Records correction blocked (2026-11-20 UTC)
+
+Applied only `20261120232100_messages_lock_order.sql` to Makinari at 22:28:56 UTC.
+Exact source, history, trigger bindings and unchanged security were verified.
+The reviewed Records candidate was not applied because its three blockers remain.
+See the [application and exclusion record](supabase/validation/20261120_messages_lock_order.md).
+
+## Connector review conversations — applied (2026-11-20 UTC)
+
+One pending request was linked to a real internal conversation without executing it. See the [verified migration record](supabase/validation/20261120_connector_review_conversations.md).
+
+## Connector support publication — applied (2026-11-20 UTC)
+
+Verified the support-publication migration on Makinari at 03:30:18 UTC. The connector policy read now succeeds; neither existing policy was published. See the [application record](supabase/validation/20261120_connector_support_publication.md).
+
+## Connector action approvals — applied (2026-11-20 UTC)
+
+Verified `20261120020000_connector_action_approvals.sql` on Makinari at 03:13:33 UTC.
+The private queue was empty, with RLS enabled and no browser table or decision RPC access. No action was requested, approved or executed. See the [application record](supabase/validation/20261120_connector_action_approvals.md).
+
+## Supabase connector project binding — applied (2026-11-20 UTC)
+
+Verified `20261120040000_connector_supabase_project_binding.sql` on Makinari at
+03:04:59 UTC. The two existing connectors remain unbound and their policies were
+preserved. No provider action or deployment was performed. See the
+[application record](supabase/validation/20261120_connector_supabase_project_binding.md).
+
+## Connector tool access mode — applied (2026-11-20 UTC)
+
+Verified `20261120030000_connector_tool_access_mode.sql` on Makinari at 02:35:02 UTC.
+Both existing policies remain `selected`; no connector settings were changed.
+Keep new connections paused until the matching API and web clients are available.
+The independent action-approvals migration was pending at that point. See the
+[application and validation record](supabase/validation/20261120_connector_tool_access_mode.md).
+
+## Connector workspace access — applied (2026-11-20 UTC)
+
+Verified `20261119223011_connector_workspace_access.sql` on Makinari at 01:26:55 UTC.
+The existing account retained explicit access; new verified connections use workspace
+sharing. Keep new connections paused until the matching API and web sharing notice
+are available. See [migration evidence](supabase/validation/20261120_connector_workspace_access.md).
+
+## Finder recovery and Connectors schema — applied (2026-11-19 UTC)
+
+Applied `20261119220000_finder_selected_identity_and_recovery.sql` and the five
+Connectors migrations `20261119220100`–`20261119220104` to Makinari
+(`rnjgeloamtszdjplmqxy`) at **22:40:09 UTC**. The six migrations and their
+exact-source history entries committed together over TLS using the canonical
+repository's local credentials. Independent verification confirmed all six history
+entries, RLS on the seven new tables, the Finder identity trigger and index, and
+service-only execution of the sampled RPCs. The Connectors table was empty.
+
+No application or worker was deployed, no connector or provider call was made,
+and no historical Finder membership, lead or counter was reconciled.
+
+## Withdrawable credit consumption — applied (2026-11-19 UTC)
+
+Applied only `20261118230000_withdrawable_credit_consumption.sql`,
+`20261118230001_withdrawable_credit_reservations.sql` and
+`20261118230002_withdrawable_execution_admission.sql` to Makinari
+(`rnjgeloamtszdjplmqxy`) at **00:28:11 UTC**, using this repository's ignored
+PostgreSQL credentials and session-pooler TLS. All three migrations and their
+exact-source history entries committed atomically. API/canonical copies match.
+
+Tools, model/image holds, sandbox admission, requirement scheduling and economic
+recovery now recognize withdrawable funds after regular credits. Original-source
+wallet refunds, reservation identity and private RPC permissions are preserved.
+All 66 billing rows, 264 image holds, 436 model holds and 108,136 financial ledger
+rows were compared and preserved in the locked transaction; no customer debit,
+credit transfer, recharge, provider call or historical reclassification was run.
+Independent verification at **00:28:59 UTC** confirmed all 10 changed function
+bodies, unchanged owner/ACL/configuration, validated wallet source sums and
+unchanged payout behavior. See [verification and rollout limits](supabase/validation/20261119_withdrawable_credit_consumption.md).
+
+Matching API, market-fit and worker changes still require deployment. No Git
+commit/push, application deployment, worker restart or fresh-QA bootstrap update
+was performed; unrelated pending migrations and existing working-tree changes
+were preserved.
+
+## Record canvas save ambiguity — applied (2026-11-17 UTC)
+
+Applied only `20261117223000_record_diagram_trash_guard_ambiguity.sql` to
+Makinari (`rnjgeloamtszdjplmqxy`) at **22:51:18 UTC**, using ignored local
+credentials over TLS. Independent verification confirmed exact-source history,
+the corrected function body and unchanged owner, execution permissions, security
+configuration and three enabled diagram trash triggers. No business DML was run.
+Canonical/web migration copies match; 14 focused Jest tests passed, including
+disposable PostgreSQL reproduction and correction. No commit, push, application
+deployment or fresh-install bootstrap update was performed.
+See [application evidence and limits](supabase/validation/20261117_record_diagram_trash_guard_ambiguity.md).
+
+## Finder selected-person lists — applied (2026-11-17 UTC)
+
+Applied only the four Finder membership/consumption migrations from
+`20261117220000` through `20261117221200` to Makinari (`rnjgeloamtszdjplmqxy`)
+at **21:28:43 UTC**, using ignored credentials over TLS. Exact-source history,
+RLS, authenticated mutation RPCs, service-only worker RPCs and progress guards
+passed independent verification. All 46 existing lists and dispatcher settings
+were preserved; no people, receipts, reservations or enrichments were created.
+API/web/canonical SQL copies match. Matching application and worker deployment
+remain pending; fresh-install bootstrap packaging is unchanged.
+See [application evidence and rollout limits](supabase/validation/20261117_finder_selected_lists.md).
+
+## Record creator access — applied (2026-11-17 UTC)
+
+Applied only `20261117210000_records_creator_access.sql` to linked Makinari
+(`rnjgeloamtszdjplmqxy`) at **21:01:37 UTC**, using this repository's ignored
+credentials and mandatory session-pooler TLS. Independent verification confirmed
+exact-source history, four restrictive ownership policies, immutable attribution,
+and assigned-only access to newly self-created records with empty relations.
+All 25 existing records and unrelated location/trash/category policies were
+preserved. No historical creator backfill or business DML was performed.
+See [verification and limits](supabase/validation/20261117_records_creator_access.md).
+No Git commit/push, application deployment or fresh-install bootstrap update was
+performed.
 
 ## Fresh-QA accounting wrapper restore repair — local only (2026-11-15)
 
@@ -365,72 +503,7 @@ directory (`PG_BIN` overrides the default); it is not a portable standalone CLI 
 historical files. It refuses overwriting an existing bootstrap. Subsequent captures
 need explicit versioning/review, not editing an applied migration.
 
-## Prerequisites
+## Operational workflow
 
-- Node.js (for Supabase CLI)
-- A Supabase project ([dashboard](https://supabase.com/dashboard))
-
-## Initial setup (one-time)
-
-This repo already has `supabase init` applied. Use **npx** so you don't need a global install.
-
-### 1. Login to Supabase CLI (opens browser)
-
-```bash
-npx supabase login
-```
-
-### 2. Link to your remote project
-
-Get your **Project ref** from Supabase Dashboard → Project Settings → General.
-
-```bash
-npx supabase link --project-ref <PROJECT_REF>
-```
-
-### 3. Pull remote schema into migrations
-
-This generates a migration SQL file with tables, FKs, indexes, constraints, enums, functions, and RLS policies. `jsonb` columns stay as `jsonb` in SQL.
-
-```bash
-npx supabase db pull
-```
-
-### 4. (Optional) Generate TypeScript types for your app
-
-```bash
-npx supabase gen types typescript --linked > supabase/types.ts
-```
-
-> **Alternative:** Install globally with `npm i -g supabase` and run the same commands without `npx`.
-
-Commit `supabase/types.ts` or regenerate in CI when the schema changes.
-
-## Repo layout after setup
-
-- `supabase/migrations/` – SQL migrations (source of truth; use `supabase db pull` to sync from remote).
-- `supabase/config.toml` – Local Supabase config (optional overrides).
-- `supabase/types.ts` – Generated TS types (optional, from step 5).
-
-## Refreshing the schema from Supabase
-
-When the remote DB changes (e.g. via Dashboard or another tool), pull again:
-
-```bash
-npx supabase db pull
-```
-
-Then commit the new migration. To refresh types:
-
-```bash
-npx supabase gen types typescript --linked > supabase/types.ts
-```
-
-## RLS, triggers, extensions, grants
-
-If you use RLS policies, triggers, Postgres extensions, or custom grants, `supabase db pull` should capture them. If something is missing, you can:
-
-- Inspect the generated migration under `supabase/migrations/`.
-- Add manual migrations for anything not reflected (e.g. `CREATE POLICY`, `CREATE TRIGGER`, `GRANT`).
-
-If you have an existing `schema.sql` or a list of extensions/policies, we can align the pull output with it.
+See [database repository operations](docs/DEVELOPMENT.md) for setup, schema pulls,
+type generation and the required approval/security boundaries.

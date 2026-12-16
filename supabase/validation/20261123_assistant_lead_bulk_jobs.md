@@ -1,0 +1,7 @@
+# Assistant lead bulk jobs — shared Makinari
+
+Only [20261123180000_assistant_lead_bulk_jobs.sql](../migrations/20261123180000_assistant_lead_bulk_jobs.sql) was applied to shared Makinari (`rnjgeloamtszdjplmqxy`). The canonical file matches the API copy byte for byte. SHA-256: `f31d9fd773370292c08d0d2edc8068f5dc2ed0ef2088c12d51b1f4856eebd70a`.
+
+- The two previous lead bulk migrations were already installed. The new migration passed a rolled-back rehearsal; the schema and exact SQL history entry then committed atomically over the verified session pooler with `verify-full` and TLS 1.3. PostgREST was notified to reload its schema cache.
+- An independent connection verified the exact history entry and all five function bodies at **23:04:42 UTC on November 23, 2026**. All three new tables were empty, RLS-enabled, and had no direct browser or service-role DML access. The three operational RPCs are executable by `service_role` but not by `anon` or `authenticated`; the two helpers are not directly executable by any of those roles.
+- No lead writes, queued jobs, API deployment, cron rollout, or bootstrap updates were performed. Deploy the matching API and `/api/cron/lead-bulk` configuration to enable job processing.

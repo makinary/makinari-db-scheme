@@ -1,0 +1,5 @@
+# Requirement claim stage timings — production verification
+
+Applied only `20261128040000_requirement_claim_stage_timings.sql` to Makinari (`rnjgeloamtszdjplmqxy`) over session-pooler TLS using repository-local PostgreSQL credentials. Post-commit timestamp: 2026-11-28 02:34:19 UTC. The guarded function replacement and migration history insert committed in one transaction. The version was absent and the old wrapper matched the migration prerequisite before application.
+
+An independent catalog read matched the canonical source SHA-256 (`191bd8fbf5005d1579794c6509928b7857f493c1a6da6a92c0f51e74e7febdf5`) and installed function body SHA-256 (`08030d51aacbc06d73197b1c69c740e6f1fcc461a779d13338def83c11829bae`). The function retained `SECURITY DEFINER`, `search_path=pg_catalog`, and its existing execute grants to `postgres` and `service_role` only. The project reported `ACTIVE_HEALTHY`. Verification did not invoke the mutating claim RPC. No API or frontend deployment was performed.
